@@ -1,14 +1,13 @@
 const botonFoto = document.getElementById("boton-foto");
-const foto = document.getElementById("smart_thumbnail");
 
-if (botonFoto && foto) {
+if (botonFoto) {
   botonFoto.addEventListener("click", function () {
-    const esPequena = foto.classList.toggle("small");
+    const estabaAmpliada = botonFoto.getAttribute("aria-expanded") === "true";
 
-    botonFoto.setAttribute("aria-expanded", String(!esPequena));
+    botonFoto.setAttribute("aria-expanded", String(!estabaAmpliada));
     botonFoto.setAttribute(
       "aria-label",
-      esPequena ? "Ampliar foto de Rafael Nadal" : "Reducir foto de Rafael Nadal"
+      estabaAmpliada ? "Ampliar la foto" : "Reducir la foto"
     );
   });
 }

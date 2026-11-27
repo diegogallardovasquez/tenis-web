@@ -1,18 +1,22 @@
-const foro = document.getElementById("disqus_thread");
+const urlPagina = new URL(window.location.href);
+urlPagina.hash = "";
+urlPagina.search = "";
 
-if (foro && window.location.protocol === "https:") {
-  const pagina = window.location.pathname.split("/").pop() || "index.html";
+if (urlPagina.pathname.endsWith("/index.html")) {
+  urlPagina.pathname = urlPagina.pathname.replace(/index\.html$/, "");
+}
 
-  window.disqus_config = function () {
-    this.page.identifier = pagina;
-    this.page.url = "https://diegogallardovasquez.github.io/tenis-web/" + pagina;
-    this.language = "es";
-  };
+window.disqus_config = function () {
+  this.page.url = urlPagina.href;
+};
 
+if (
+  window.location.protocol === "https:" &&
+  document.getElementById("disqus_thread")
+) {
   const scriptDisqus = document.createElement("script");
   scriptDisqus.src = "https://guia-de-tenis-de-diego-gallardo.disqus.com/embed.js";
+  scriptDisqus.async = true;
   scriptDisqus.setAttribute("data-timestamp", String(Date.now()));
   document.body.appendChild(scriptDisqus);
-} else if (foro) {
-  foro.textContent = "Los comentarios se muestran en la versión publicada en GitHub Pages.";
 }
