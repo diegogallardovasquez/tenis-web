@@ -117,3 +117,24 @@ footer {
   color: #365143;
   text-align: center;
 }
+.redes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.redes a {
+  padding: 8px 18px;
+  border-radius: 6px;
+  background-color: #164734;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.redes a:hover,
+.redes a:focus-visible {
+  background-color: #245d47;
+  text-decoration: underline;
+}
