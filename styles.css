@@ -79,6 +79,39 @@ article h2:first-child {
   margin-top: 0;
 }
 
+figure {
+  margin: 0 0 24px;
+}
+
+#boton-foto {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+#boton-foto[aria-expanded="true"] {
+  cursor: zoom-out;
+}
+
+#smart_thumbnail {
+  display: block;
+  width: 640px;
+  max-width: 100%;
+  height: auto;
+}
+
+#smart_thumbnail.small {
+  width: 200px;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
 footer {
   padding: 12px 16px;
   color: #365143;
